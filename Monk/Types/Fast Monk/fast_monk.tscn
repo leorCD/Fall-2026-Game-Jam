@@ -19,15 +19,16 @@ billboard_keep_scale = true
 
 [node name="FastMonk" type="CharacterBody3D"]
 script = ExtResource("1_q5di1")
-EnterDelaySeconds = 3.0
+EnterDelaySeconds = 2.0
 footstepSFX = ExtResource("2_cfrkh")
+Aggresiveness = 16
 HeightMeters = 3.5
 MovementSpeed = 4.0
-ArrivalThreat = 0.25
+ArrivalThreat = 0.45
 Idle = ExtResource("4_008c1")
 Moving = ExtResource("4_6wr6m")
 LookHeightFraction = 0.62
-StartHour = 3
+StartHour = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_cfrkh")

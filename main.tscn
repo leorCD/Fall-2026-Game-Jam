@@ -849,17 +849,16 @@ Clock = NodePath("../../NightClock")
 [node name="OldMonk" parent="enemies/ActiveMonks" instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.633999, 1.2828997, 9.712559)
 WindowBangSFX = ExtResource("27_qsp4k")
-Aggresiveness = 20
+Aggresiveness = 14
 
 [node name="TallMonk" parent="enemies/ActiveMonks" node_paths=PackedStringArray("_roomLight", "_closet") instance=ExtResource("14_w48qg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11.664431)
 _roomLight = NodePath("../../../environment/Lights/Area3D")
 _closet = NodePath("../../../environment/Closet")
-Aggresiveness = 20
-StartHour = 9
+Aggresiveness = 14
 
 [node name="FastMonk" parent="enemies/ActiveMonks" node_paths=PackedStringArray("_torch") instance=ExtResource("22_ryguw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17251658, 0, 9.949652)
 _torch = NodePath("../../../environment/RenderedRoom/Torch")
-Aggresiveness = 20
+Aggresiveness = 10
 StartHour = 0

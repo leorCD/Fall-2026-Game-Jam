@@ -19,12 +19,14 @@ billboard_keep_scale = true
 
 [node name="TallMonk" type="CharacterBody3D"]
 script = ExtResource("1_i3vr4")
+ChanceToCheckCloset = 80.0
 footstepSFX = ExtResource("2_feedq")
 whisperingSFX = ExtResource("3_tsm3h")
 HeightMeters = 4.0
 MovementSpeed = 1.2
 Idle = ExtResource("2_1g4kx")
 Moving = ExtResource("3_feedq")
+StartHour = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_hiwi7")

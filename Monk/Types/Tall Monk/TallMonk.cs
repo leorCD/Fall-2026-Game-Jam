@@ -25,6 +25,7 @@ public partial class TallMonk : Monk
 
     private double _checkTimer;
     private bool _wasForced;
+    private bool _firstCheckDone = false;
 
 
     public override void _Ready()
@@ -93,7 +94,9 @@ public partial class TallMonk : Monk
             // skip if he was frozen or redirected while waiting
             if (!IsEngaged || CurrentMarker != Markers.Doorway) return;
 
-            if (GD.RandRange(1, 100) <= ChanceToCheckCloset)
+            bool force = !_firstCheckDone;
+            _firstCheckDone = true;
+            if (force || GD.RandRange(1, 100) <= ChanceToCheckCloset)
             {
                 ChangeSprite(Moving);
                 PlayMainFootstepSFX();
