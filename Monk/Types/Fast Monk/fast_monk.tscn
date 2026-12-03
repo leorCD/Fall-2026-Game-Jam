@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://yl5oh0u7fiqf"]
+[gd_scene load_steps=7 format=3 uid="uid://yl5oh0u7fiqf"]
 
 [ext_resource type="Script" uid="uid://cjyab6bfcbqdw" path="res://Monk/Types/Fast Monk/FastMonk.cs" id="1_q5di1"]
 [ext_resource type="AudioStream" uid="uid://3yqwct1qm5hs" path="res://Audio/F Monk FTSP_Export.wav" id="2_cfrkh"]
+[ext_resource type="Texture2D" uid="uid://b1mwuw7iqhmjh" path="res://Monk/Types/Fast Monk/monktest.png" id="4_6wr6m"]
 [ext_resource type="Texture2D" uid="uid://cy8o1deb0m82f" path="res://Monk/Types/Fast Monk/monk.png" id="4_008c1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cfrkh"]
@@ -18,11 +19,13 @@ billboard_keep_scale = true
 
 [node name="FastMonk" type="CharacterBody3D"]
 script = ExtResource("1_q5di1")
+EnterDelaySeconds = 3.0
 footstepSFX = ExtResource("2_cfrkh")
 HeightMeters = 3.5
 MovementSpeed = 4.0
+ArrivalThreat = 0.25
 Idle = ExtResource("4_008c1")
-Moving = ExtResource("4_008c1")
+Moving = ExtResource("4_6wr6m")
 LookHeightFraction = 0.62
 StartHour = 3
 

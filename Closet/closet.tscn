@@ -61,7 +61,7 @@ debug_color = Color(0.84233946, 0.36934224, 0.25040877, 0.21176471)
 [node name="ClosetLight" type="SpotLight3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.99999994, 0, 1, 0, -4.371139e-08, 0, 0.5960437, 0)
 light_color = Color(0.8833368, 0.6840599, 0.63580555, 1)
-light_energy = 0.445
+light_energy = 0.29
 light_specular = 0.0
 spot_range = 0.887
 spot_attenuation = -0.5

@@ -511,7 +511,7 @@ light_energy = 0.095
 spot_range = 0.54
 
 [node name="Slot_Machine2" parent="environment" node_paths=PackedStringArray("Player", "Vignette") instance=ExtResource("31_ok6jj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.756184, -1.041632, -3.7478466)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7513808, -1.041632, -3.7543125)
 Player = NodePath("../../Player")
 Vignette = NodePath("../../Player/Vignette/ColorRect")
 
@@ -568,7 +568,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6853812, 0.93759, -4.617808
 
 [node name="Area3D" type="Area3D" parent="environment/Lights" node_paths=PackedStringArray("Lights", "Offlight")]
 script = ExtResource("31_facbu")
-Lights = [NodePath("../../Slot_Machine2/LightOnScreen"), NodePath("../../RenderedRoom/DoorwayLight"), NodePath("../../RenderedRoom/LightFromScreen")]
+Lights = [NodePath("../../RenderedRoom/DoorwayLight"), NodePath("../../RenderedRoom/LightFromScreen"), NodePath("../../Slot_Machine2/LightOnScreen")]
 Offlight = NodePath("../Offlight")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="environment/Lights/Area3D"]
@@ -856,8 +856,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11.664431)
 _roomLight = NodePath("../../../environment/Lights/Area3D")
 _closet = NodePath("../../../environment/Closet")
 Aggresiveness = 20
+StartHour = 9
 
 [node name="FastMonk" parent="enemies/ActiveMonks" node_paths=PackedStringArray("_torch") instance=ExtResource("22_ryguw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17251658, 0, 9.949652)
 _torch = NodePath("../../../environment/RenderedRoom/Torch")
 Aggresiveness = 20
+StartHour = 0

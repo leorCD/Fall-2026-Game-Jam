@@ -10,6 +10,10 @@ public partial class SlotMachineAnimator : Node
 	[Export] public Node3D Lever {get; private set;}
 	[Export] public Array<Node3D> Reels {get; private set;} = new();
 
+	[Export] public Light3D WinLight;
+	private float winLightMaximum = 3.72f;
+	private Tween winLightTween;
+
 	[ExportGroup("Sounds")]
 	[Export] private AudioStream LeverSFX;
 
@@ -196,7 +200,23 @@ public partial class SlotMachineAnimator : Node
 			bool matchesRight = i < reels.Count - 1 && results[i] == results[i + 1];
 
 			if (matchesLeft || matchesRight)
+			{
 				reels[i].FlashResult();
+				FlashScreenLight();
+			}
+		}
+	}
+
+	private void FlashScreenLight()
+	{
+		winLightTween?.Kill();
+		winLightTween = CreateTween();
+		for (int i = 0; i < 3; i++)
+		{
+			winLightTween.TweenProperty(WinLight, "light_energy", winLightMaximum, 0f);
+			winLightTween.TweenInterval(0.12f);
+			winLightTween.TweenProperty(WinLight, "light_energy", 0, 0f);
+			winLightTween.TweenInterval(0.12f);
 		}
 	}
 }
