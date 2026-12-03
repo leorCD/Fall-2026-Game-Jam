@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=4 uid="uid://cppu1ju6sf1wh"]
+[gd_scene load_steps=76 format=4 uid="uid://cppu1ju6sf1wh"]
 
 [ext_resource type="Script" uid="uid://duiihffiuyu5j" path="res://common/clock/NightClock.cs" id="1_4k2k6"]
 [ext_resource type="PackedScene" uid="uid://b2oobaate140c" path="res://Player/Player.tscn" id="1_ig7tw"]
@@ -118,6 +118,11 @@ base_font = ExtResource("7_xuqvo")
 variation_embolden = -0.5
 variation_transform = Transform2D(0.6, 0, 0, 1, 0, 0)
 spacing_glyph = -3
+
+[sub_resource type="LabelSettings" id="LabelSettings_ok6jj"]
+line_spacing = 25.0
+font = SubResource("FontVariation_kq58d")
+font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_xuqvo"]
 font = SubResource("FontVariation_kq58d")
@@ -392,7 +397,7 @@ anchor_right = 0.609375
 anchor_bottom = 0.97376543
 size_flags_vertical = 0
 text = "Chips : 0"
-label_settings = SubResource("LabelSettings_xuqvo")
+label_settings = SubResource("LabelSettings_ok6jj")
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -476,6 +481,7 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Action meter" type="CanvasLayer" parent="Player"]
+visible = false
 
 [node name="ProgressBar" type="ProgressBar" parent="Player/Action meter"]
 visible = false
@@ -835,7 +841,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4830852, -1.0681641, -1.06
 [node name="ActiveMonks" type="Node" parent="enemies" node_paths=PackedStringArray("Player", "activeMonks", "TopRight", "TopLeft", "BottomLeft", "BottomRight", "Marker_Doorway", "Marker_Inside", "Marker_DeepInside", "Marker_Window", "Clock")]
 script = ExtResource("11_dg77c")
 Player = NodePath("../../Player")
-activeMonks = [NodePath("OldMonk"), NodePath("FastMonk"), NodePath("TallMonk")]
+activeMonks = [NodePath("OldMonk"), NodePath("TallMonk"), NodePath("FastMonk")]
 TopRight = NodePath("../Positions/toprightMarker")
 TopLeft = NodePath("../Positions/topleftMarker")
 BottomLeft = NodePath("../Positions/bottomleftMarker")

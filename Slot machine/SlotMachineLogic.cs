@@ -202,7 +202,11 @@ public partial class SlotMachineLogic : Node3D
 			else if(outcome.IsWin) SlotMachineHeadDisplay.Text = "MINI-JACKPOT";
 			else SlotMachineHeadDisplay.Text = "LOSE";
 			
-			GetTree().CreateTimer(5.0).Timeout += () => SlotMachineHeadDisplay.Text = "* * * * *";
+			GetTree().CreateTimer(5.0).Timeout += () =>
+			{
+				if (IsInstanceValid(SlotMachineHeadDisplay))
+					SlotMachineHeadDisplay.Text = "* * * * *";
+			};
 		}
 
 		_isForcedSpin = false;

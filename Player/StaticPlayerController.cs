@@ -67,7 +67,17 @@ public partial class StaticPlayerController : CharacterBody3D
 	[Export] public Button RestartGameButton;
 	[Export] public Label DeathText;
 
-	
+	[ExportGroup("Screen Shake")]
+	[Export] public float ShakeMaxOffset = 0.15f;  // max camera offset at full trauma
+	[Export] public float ShakeMaxRollDeg = 3f;    // max roll at full trauma
+	[Export] public float ShakeDecay = 1.5f;       // trauma lost per second
+	[Export] public float ShakeSpeed = 40f;        // how fast the noise scrolls
+	private float _trauma;
+	private float _noiseT;
+	private readonly FastNoiseLite _noise = new FastNoiseLite();
+	public static event Action<float> ShakeRequested;
+	public static void RequestShake(float amount) => ShakeRequested?.Invoke(amount);
+
 	private Camera3D _camera;
 	public Camera3D Camera => _camera;
 	private PlayerAudio _audio;
@@ -98,6 +108,11 @@ public partial class StaticPlayerController : CharacterBody3D
 		Input.MouseMode = Input.MouseModeEnum.Confined;
 		SetForcedAudio(false);
 		
+		// generate noise
+		_noise.Seed = (int)GD.Randi();
+		_noise.Frequency = 1f;
+		ShakeRequested += AddShake;
+
 		// chip manager
 		Chips = GetNodeOrNull<ChipManager>("ChipManager");
 		if (Chips == null)
@@ -167,6 +182,8 @@ public partial class StaticPlayerController : CharacterBody3D
 	{
 		if ((IsHiding || !RoomLight.IsOn) && !_maxed)
 			SetThreat(Threat - DecayRate * (float)delta);
+
+		UpdateShake((float)delta);
 	}
 
     public override void _PhysicsProcess(double delta)
@@ -404,7 +421,7 @@ public partial class StaticPlayerController : CharacterBody3D
 				break;
 
 			case StartGame:
-				ChangeIndicatorText("God Forgive Me", new Color(1, 0, 0, 1));
+				ChangeIndicatorText("Forgive Me", new Color(1, 0, 0, 1));
 				break;
 				
 			case Betbutton button:
@@ -597,7 +614,27 @@ public partial class StaticPlayerController : CharacterBody3D
 
 
 
+	public void AddShake(float amount)
+	{
+		_trauma = Mathf.Min(1f, _trauma + amount);
+	}
 
+	private void UpdateShake(float delta)
+	{
+		if (_camera == null || _trauma <= 0f) return;
+
+		_trauma = Mathf.Max(0f, _trauma - ShakeDecay * delta);
+		_noiseT += delta * ShakeSpeed;
+
+		float s = _trauma * _trauma;
+
+		_camera.HOffset = ShakeMaxOffset * s * _noise.GetNoise2D(_noiseT, 0f);
+		_camera.VOffset = ShakeMaxOffset * s * _noise.GetNoise2D(_noiseT, 100f);
+
+		Vector3 rot = _camera.Rotation;
+		rot.Z = Mathf.DegToRad(ShakeMaxRollDeg) * s * _noise.GetNoise2D(_noiseT, 200f);
+		_camera.Rotation = rot;
+	}
 
 
 
@@ -674,5 +711,10 @@ public partial class StaticPlayerController : CharacterBody3D
 
 		RestartGameButton.Text = "Play again";
 		RestartGameButton.Pressed += () => Restart.RestartScene(GetTree()); 
+	}
+
+	public override void _ExitTree()
+	{
+		ShakeRequested -= AddShake;
 	}
 }

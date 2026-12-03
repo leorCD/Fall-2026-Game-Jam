@@ -56,6 +56,7 @@ public partial class OldMonk : Monk
         Player.AddThreat(WindowBangThreat, this, cause);
 
         WallBanged?.Invoke();
+        StaticPlayerController.RequestShake(40);
     }
 
 
